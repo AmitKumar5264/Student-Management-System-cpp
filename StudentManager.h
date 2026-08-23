@@ -19,6 +19,10 @@ class StudentManager{
 
         void deleteStudent(int r);
 
+        void loadStudents();
+
+        void saveStudents();
+
 };
 
 #endif

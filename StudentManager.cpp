@@ -1,6 +1,7 @@
 #include <bits/stdc++.h>
 #include "Student.h"
 #include "StudentManager.h"
+
 using namespace std;
 
 void StudentManager::addStudent(string s, int r, double m){
@@ -93,7 +94,18 @@ void StudentManager::deleteStudent(int r){
             }
         } 
         cout << "\nStudent not found.\n";   
+
+    }
+
+void StudentManager::loadStudents(){
+
+    }
+
+void StudentManager::saveStudents(){
+    
 }
+
+
     
 
     

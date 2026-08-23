@@ -6,6 +6,9 @@ using namespace std;
 int main(){
 
     StudentManager manager;
+
+    manager.loadStudents(); // load student from file, left to complete later
+
     string Sname;
     int Sroll;
     double Smarks;
@@ -35,10 +38,12 @@ int main(){
             cout << "Enter Student Marks: ";
             cin >> Smarks;
             manager.addStudent(Sname, Sroll, Smarks);
+            manager.saveStudents();
             cin.ignore();
         break;
         case 2:
             manager.viewStudents();
+            manager.saveStudents();
         break;
         case 3:
             int search;
@@ -51,20 +56,24 @@ int main(){
             cout << "\nEnter the roll number to search: ";
             cin >> update_r;
             manager.updateStudent(update_r);
+            manager.saveStudents();
             break;
         case 5:
             int _delete;
             cout << "\nEnter the roll number to be deleted: ";
             cin >> _delete;
             manager.deleteStudent(_delete);
+            manager.saveStudents();
             break;
         case 6:
-            running = 0;
+            running = false;
             break;
         default:
             cout << "\nSelect a valid option.\n";
     }
 }
+
+manager.saveStudents();
     
 return 0;
 
