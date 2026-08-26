@@ -7,7 +7,7 @@ int main(){
 
     StudentManager manager;
 
-    manager.loadStudents(); // load student from file, left to complete later
+    manager.loadStudents();
 
     string Sname;
     int Sroll;
