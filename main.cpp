@@ -43,7 +43,6 @@ int main(){
         break;
         case 2:
             manager.viewStudents();
-            manager.saveStudents();
         break;
         case 3:
             int search;

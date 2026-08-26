@@ -1,0 +1,6 @@
+Amit Kumar|1|100
+Aman|2|80
+Ravi Gupta|3|65
+Rahul Kumar|4|75
+Prem|5|80
+Naman|6|95

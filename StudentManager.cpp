@@ -1,4 +1,6 @@
 #include <bits/stdc++.h>
+#include <fstream>
+#include <sstream>
 #include "Student.h"
 #include "StudentManager.h"
 
@@ -95,14 +97,51 @@ void StudentManager::deleteStudent(int r){
         } 
         cout << "\nStudent not found.\n";   
 
-    }
+}
 
 void StudentManager::loadStudents(){
 
+    ifstream file("Studentdata.txt");
+
+    string line;
+
+    while(getline(file, line)){
+
+        string name;
+        string rollno;
+        string marks;
+
+        stringstream ss(line);
+
+        getline(ss, name, '|');
+        getline(ss, rollno, '|');
+        getline(ss, marks, '|');
+
+        Student s1;
+
+        s1.setName(name);
+        s1.setRollNumber(stoi(rollno));
+        s1.setMarks(stod(marks));
+
+        students.push_back(s1);
     }
 
+    file.close();
+}
+        
+
 void StudentManager::saveStudents(){
-    
+
+    ofstream file("Studentdata.txt");
+
+    for(int i = 0; i < students.size(); i++){
+
+        file << students[i].getName() << "|"
+             << students[i].getRollNumber() << "|"
+             << students[i].getMarks() << endl;
+    }
+
+    file.close();
 }
 
 
